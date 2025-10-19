@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+</head>
+<body style="font-family: Arial, sans-serif; background: #f9f9f9;">
+  <%- include('../partials/_navbar.ejs') %>
+  <div style="max-width: 400px; margin: 40px auto; background: #fff; padding: 2em 2.5em; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+    <h1 style="margin-bottom: 1em;">Login</h1>
+    <% if (errors && errors.length) { %>
+      <ul style="color: #b00; margin-bottom: 1em;">
+        <% errors.forEach(function(error) { %>
+          <li><%= error %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <form action="/auth/login" method="POST" style="display: flex; flex-direction: column; gap: 1em;">
+      <label for="username">Username:</label>
+      <input type="text" name="username" id="username" required style="padding: 0.5em; border-radius: 4px; border: 1px solid #ccc;">
+      <label for="password">Password:</label>
+      <input type="password" name="password" id="password" required style="padding: 0.5em; border-radius: 4px; border: 1px solid #ccc;">
+      <button type="submit" style="padding: 0.7em; background: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Login</button>
+    </form>
+    <p style="margin-top: 1.5em;">Don't have an account? <a href="/auth/signup">Sign Up</a></p>
+  </div>
+</body>
+</html>
